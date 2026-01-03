@@ -1,5 +1,9 @@
 package com.ott.netflix.entity;
 
+import java.time.LocalDateTime;
+
+import org.hibernate.annotations.UpdateTimestamp;
+
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -19,4 +23,7 @@ public class Category {
 
     @Column(nullable = false, unique = true)
     private String name;
+    
+    @UpdateTimestamp
+    private LocalDateTime updateAt ;
 }

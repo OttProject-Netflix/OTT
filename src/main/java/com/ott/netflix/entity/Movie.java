@@ -1,5 +1,6 @@
 package com.ott.netflix.entity;
 
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 
 import org.hibernate.annotations.CreationTimestamp;
@@ -11,6 +12,7 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
+import jakarta.persistence.OneToOne;
 import jakarta.persistence.Table;
 import lombok.Data;
 
@@ -19,7 +21,7 @@ import lombok.Data;
 @Data
 public class Movie {
 
-    @Id
+	@Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
@@ -28,20 +30,24 @@ public class Movie {
     @Column(length = 1000)
     private String description;
 
-    private String thumbnailUrl;
+    private String posterUrl;
+    
     private String movieUrl;
+    
+    private String language;
+    
     private Integer duration;
+    
+    private LocalDate releaseDate;
 
     @ManyToOne
-    @JoinColumn(name = "category_id")
-    private Category category;
-
+    @JoinColumn(name = "MovieType_id")
+    private MovieType movieType; // which type of movie like horror, Comedy, action
+    
     @ManyToOne
-    @JoinColumn(name = "admin_id")
-    private Admin createdBy;   // Admin who uploaded video
-
-    private Boolean isPublished;
-
+    @JoinColumn(name = "contentType_id")
+    private ContentType contentType;// which Content like movie, serial,web series
+    
     @CreationTimestamp
     private LocalDateTime createdAt;
 }

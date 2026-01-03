@@ -3,6 +3,7 @@ package com.ott.netflix.entity;
 import java.time.LocalDateTime;
 
 import org.hibernate.annotations.CreationTimestamp;
+import org.hibernate.annotations.UpdateTimestamp;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -27,7 +28,17 @@ public class User {
     private String email;
 
     private String password;
+    
+    @Column(unique = true, length = 10)
+    private Long mobileNumber;
 
+    private Integer age;
+    
+    private String gender;
+    
     @CreationTimestamp
     private LocalDateTime createdAt;
+    
+    @UpdateTimestamp
+    private LocalDateTime updateAt ;
 }
